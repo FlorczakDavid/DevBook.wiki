@@ -17,7 +17,7 @@ CREATE TABLE t_2fa (
 	uuid_token VARCHAR(36) NOT NULL,
 	expiration TIMESTAMP,
 	user_id INT NOT NULL,
-	CONSTRAINT t_2fa_fkey PRIMARY KEY (),
+	CONSTRAINT t_2fa_fkey PRIMARY KEY (pin_code, uuid_token),
 	CONSTRAINT t_2fa_accounts_fkey FOREIGN KEY(user_id) REFERENCES t_accounts(id)
 );
 ```
