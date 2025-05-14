@@ -31,7 +31,7 @@ CREATE TABLE t_email (
     account_id BIGINT NOT NULL,
     creation TIMESTAMP NOT NULL,
     expiration TIMESTAMP NOT NULL,
-    CONSTRAINT fk_account FOREIGN KEY (account_id) REFERENCES t_accounts (id) ON DELETE CASCADE
+    CONSTRAINT fk_account FOREIGN KEY (account_id) REFERENCES t_accounts (id)
 );
 
 CREATE TABLE t_2fa (
