@@ -25,12 +25,12 @@ CREATE TABLE t_accounts (
 );
 
 CREATE TABLE t_email (
-    id BIGSERIAL PRIMARY KEY,
     uuid_token VARCHAR(36) NOT NULL,
-    account_id BIGINT NOT NULL,
+    account_username VARCHAR(255) NOT NULL,
     creation TIMESTAMP NOT NULL,
     expiration TIMESTAMP NOT NULL,
-    CONSTRAINT fk_account FOREIGN KEY (account_id) REFERENCES t_accounts(id)
+    CONSTRAINT pk_t_email PRIMARY KEY (uuid_token),
+    CONSTRAINT fk_account FOREIGN KEY (account_username) REFERENCES t_accounts(username)
 );
 
 CREATE TABLE t_2fa (
