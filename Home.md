@@ -6,6 +6,13 @@ Welcome to the DevBook wiki!
 
 ## MPD
 ```sql
+
+CREATE TABLE t_roles(
+	name varchar(10),
+	role_default boolean,
+	CONSTRAINT t_role_pkey PRIMARY KEY (name)
+);
+
 CREATE TABLE t_accounts (
     username VARCHAR(255),
     password VARCHAR (72),
@@ -15,12 +22,6 @@ CREATE TABLE t_accounts (
     role_name VARCHAR(10) NOT NULL,
     CONSTRAINT pk_t_account PRIMARY KEY (username),
     CONSTRAINT fk_t_accounts_role_name FOREIGN KEY(role_name) REFERENCES t_roles(name)
-);
-
-CREATE TABLE t_roles(
-	name varchar(10),
-	role_default boolean,
-	CONSTRAINT t_role_pkey PRIMARY KEY (name)
 );
 
 CREATE TABLE t_email (
