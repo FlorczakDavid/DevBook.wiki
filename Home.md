@@ -40,4 +40,7 @@ CREATE TABLE t_2fa (
 	CONSTRAINT t_2fa_fkey PRIMARY KEY (pin_code, uuid_token),
 	CONSTRAINT t_2fa_accounts_fkey FOREIGN KEY(username) REFERENCES t_accounts(username)
 );
+
+
+
 ```
