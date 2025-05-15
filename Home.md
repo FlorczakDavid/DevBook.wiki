@@ -41,6 +41,27 @@ CREATE TABLE t_2fa (
 	CONSTRAINT t_2fa_accounts_fkey FOREIGN KEY(username) REFERENCES t_accounts(username)
 );
 
+CREATE TABLE t_rss_providers (
+    description varchar(255) NULL,
+    image_url varchar(255) NULL,
+    last_update timestamptz(6) NULL,
+    link varchar(255) NULL,
+    title varchar(255) NULL,
+    url varchar(255) NULL,
+    CONSTRAINT pk_t_rss_providers PRIMARY KEY (url)
+);
 
+CREATE TABLE t_articles (
+	url varchar(255) NOT NULL ,
+	title varchar(100) NOT NULL ,
+	image_path varchar(255),
+	description varchar(255),
+	authors varchar(100),
+        published_date timestamptz(6) NULL,
+        provider_url varchar(255) NULL,
+	CONSTRAINT pk_t_articles PRIMARY KEY (url),
+	CONSTRAINT uq_t_articles_title UNIQUE (title),
+        CONSTRAINT fk_t_articles_provider_url FOREIGN KEY (provider_url) REFERENCES t_rss_providers(url)
+);
 
 ```
